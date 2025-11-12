@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Cadastro</title>
+</head>
+<body>
+     <h2>Cadastro</h2>
+  <form>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="senha" placeholder="Senha" required><br>
+    <button type="submit">Cadastrar</button>
+  </form>
+  <p><a href="login.html">Já tem conta? Faça login</a></p>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/Auth.js"></script>
+  <script>
+    const auth = new Auth();
+    document.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.querySelector("#email").value;
+      const senha = document.querySelector("#senha").value;
+      auth.cadastrar(email, senha);
+    });
+  </script>
+</body>
+</html>

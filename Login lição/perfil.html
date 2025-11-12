@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Perfil</title>
+</head>
+<body>
+   <h2>Perfil do Usuário</h2>
+  <p>Bem-vindo, <span id="userEmail"></span></p>
+  <button id="logout">Sair</button>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/Auth.js"></script>
+  <script>
+    const auth = new Auth();
+    firebase.auth().onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById("userEmail").textContent = user.email;
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", () => auth.logout());
+  </script>  
+</body>
+</html>
